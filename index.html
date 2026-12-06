@@ -66,14 +66,14 @@
     font-size:10vmin; font-weight:900; letter-spacing:1.5vmin; color:#f7941d;
     -webkit-text-stroke:0.7vmin #000; text-shadow:0.7vmin 0.7vmin 0 #000; line-height:1.15;
   }
-  .college-name { font-size:4.3vmin; font-weight:bold; margin-top:1vmin; }
+  .college-name { font-size:4.3vmin; font-weight:bold; margin-top:-2.5vmin; }
   .tipo { font-size:4.3vmin; }
   #cardPhoto { width:38vmin; height:47vmin; object-fit:cover; background:#eee; }
   .student-name { font-size:4.9vmin; font-weight:bold; }
   .student-number { font-size:4.4vmin; }
   .student-college, .student-unit { font-size:4.7vmin; font-weight:bold; }
   .student-unit:empty { display:none; }
-  #qrcode { background:#fff; padding:1.2vmin; line-height:0; }
+  #qrcode { background:#fff; padding:3.2vmin; line-height:0; }
   #qrcode img, #qrcode canvas { display:block; width:56vmin !important; height:56vmin !important; }
   .expiry { font-size:3.4vmin; padding-bottom:1vmin; }
   .watermark {
@@ -160,7 +160,6 @@
     <img id="cardPhoto" alt="Foto do aluno">
     <div class="student-name" id="cardName"></div>
     <div class="student-number" id="cardNumber"></div>
-    <div class="student-college" id="cardCollegeBottom"></div>
     <div class="student-unit" id="cardUnit"></div>
     <div id="qrcode"></div>
     <div class="expiry" id="cardExpiry"></div>
@@ -241,7 +240,6 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   document.getElementById('cardName').textContent = nome;
   document.getElementById('cardNumber').textContent = numero;
   document.getElementById('cardCollegeTop').textContent = faculdade;
-  document.getElementById('cardCollegeBottom').textContent = faculdade;
   document.getElementById('cardUnit').textContent = unidade;
   document.getElementById('cardTipo').textContent = tipo;
   const logoImg = document.getElementById('cardLogoImg');
