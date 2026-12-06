@@ -160,6 +160,7 @@
   <div id="menuOverlay"></div>
   <div id="menuPopup">
     <button id="btnVoltar">✏️ Editar dados</button>
+    <button id="btnLimpar">🗑️ Limpar dados salvos</button>
     <button id="btnFecharMenu">Fechar</button>
   </div>
 </div>
@@ -172,10 +173,22 @@ function lerFoto(input) {
   if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
-    fotoDataUrl = e.target.result;
-    const prev = document.getElementById('previewPhoto');
-    prev.src = fotoDataUrl;
-    prev.style.display = 'block';
+    // redimensiona/comprime a foto para caber no localStorage
+    const img = new Image();
+    img.onload = () => {
+      const maxLado = 480;
+      let w = img.width, h = img.height;
+      const escala = Math.min(1, maxLado / Math.max(w, h));
+      w = Math.round(w * escala); h = Math.round(h * escala);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(img, 0, 0, w, h);
+      fotoDataUrl = cv.toDataURL('image/jpeg', 0.85);
+      const prev = document.getElementById('previewPhoto');
+      prev.src = fotoDataUrl;
+      prev.style.display = 'block';
+    };
+    img.src = e.target.result;
   };
   reader.readAsDataURL(file);
 }
@@ -236,10 +249,40 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   qrDiv.innerHTML = '';
   gerarQRFake(qrDiv, nome + '|' + numero);
 
+  salvarDados({ nome, faculdade, numero, sigla, tipo, foto: fotoDataUrl });
+  mostrarCard();
+});
+
+function salvarDados(d) {
+  try { localStorage.setItem('ecard_dados', JSON.stringify(d)); } catch(e) {}
+}
+function carregarDados() {
+  try { return JSON.parse(localStorage.getItem('ecard_dados')) || null; } catch(e) { return null; }
+}
+function mostrarCard() {
   document.getElementById('formPage').style.display = 'none';
   document.getElementById('cardPage').style.display = 'flex';
   window.scrollTo(0, 0);
-});
+}
+
+// Ao abrir o app: se já tem dados salvos, abre direto na carteirinha
+(function restaurar() {
+  const d = carregarDados();
+  if (!d || !d.nome) return;
+  document.getElementById('nome').value = d.nome || '';
+  document.getElementById('faculdade').value = d.faculdade || '';
+  document.getElementById('numero').value = d.numero || '';
+  document.getElementById('sigla').value = d.sigla || '';
+  document.getElementById('tipo').value = d.tipo || 'Aluno de Graduação';
+  fotoDataUrl = d.foto || null;
+  if (fotoDataUrl) {
+    const prev = document.getElementById('previewPhoto');
+    prev.src = fotoDataUrl;
+    prev.style.display = 'block';
+  }
+  // dispara a geração da carteirinha com os dados salvos
+  document.getElementById('btnGerar').click();
+})();
 
 function abrirMenu() {
   document.getElementById('menuOverlay').style.display = 'block';
@@ -252,6 +295,12 @@ function fecharMenu() {
 document.getElementById('menuBtn').addEventListener('click', abrirMenu);
 document.getElementById('menuOverlay').addEventListener('click', fecharMenu);
 document.getElementById('btnFecharMenu').addEventListener('click', fecharMenu);
+document.getElementById('btnLimpar').addEventListener('click', () => {
+  if (confirm('Apagar todos os dados salvos?')) {
+    localStorage.removeItem('ecard_dados');
+    location.reload();
+  }
+});
 document.getElementById('btnVoltar').addEventListener('click', () => {
   fecharMenu();
   document.getElementById('cardPage').style.display = 'none';
