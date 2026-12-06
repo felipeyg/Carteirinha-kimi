@@ -52,29 +52,30 @@
     background:#0b7d83; color:#fff; padding:2vmin 4vmin;
     display:flex; justify-content:space-between; align-items:center; flex:none;
   }
-  .card-header .title { font-size:5.5vmin; }
-  .card-header .dots { letter-spacing:1vmin; font-size:6vmin; cursor:pointer; padding:0 1.5vmin; }
+  .card-header .title { font-size:4.6vmin; }
+  .card-header .dots { letter-spacing:1vmin; font-size:5vmin; cursor:pointer; padding:0 1.5vmin; }
   .card-header .dots:active { opacity:.6; }
   .card-body {
     text-align:center; padding:2vmin 4vmin 0; color:#111; flex:1;
     display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
     min-height:0;
   }
-  #cardLogoImg { display:none; width:52vmin; max-height:15vmin; object-fit:contain; }
+  #cardLogoImg { display:none; width:40vmin; object-fit:contain; }
   .logo-box {
     display:inline-block; border:1vmin solid #000; border-radius:3vmin; padding:1vmin 6vmin;
     font-size:10vmin; font-weight:900; letter-spacing:1.5vmin; color:#f7941d;
     -webkit-text-stroke:0.7vmin #000; text-shadow:0.7vmin 0.7vmin 0 #000; line-height:1.15;
   }
-  .college-name { font-size:4.6vmin; font-weight:bold; }
-  .tipo { font-size:4.4vmin; }
-  #cardPhoto { width:29vmin; height:36vmin; object-fit:cover; background:#eee; }
-  .student-name { font-size:5.4vmin; font-weight:bold; }
-  .student-number { font-size:4.6vmin; }
-  .student-college { font-size:4.8vmin; font-weight:bold; }
-  #qrcode { background:#fff; padding:1.5vmin; line-height:0; }
-  #qrcode img, #qrcode canvas { display:block; width:27vmin !important; height:27vmin !important; }
-  .expiry { font-size:3.4vmin; }
+  .college-name { font-size:4.3vmin; font-weight:bold; margin-top:1vmin; }
+  .tipo { font-size:4.3vmin; }
+  #cardPhoto { width:38vmin; height:47vmin; object-fit:cover; background:#eee; }
+  .student-name { font-size:4.9vmin; font-weight:bold; }
+  .student-number { font-size:4.4vmin; }
+  .student-college, .student-unit { font-size:4.7vmin; font-weight:bold; }
+  .student-unit:empty { display:none; }
+  #qrcode { background:#fff; padding:1.2vmin; line-height:0; }
+  #qrcode img, #qrcode canvas { display:block; width:56vmin !important; height:56vmin !important; }
+  .expiry { font-size:3.4vmin; padding-bottom:1vmin; }
   .watermark {
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg);
     font-size:5vmin; font-weight:900; color:rgba(0,0,0,.10); white-space:nowrap; pointer-events:none;
@@ -132,6 +133,11 @@
   </div>
 
   <div class="field">
+    <label for="unidade">Unidade / Escola (opcional)</label>
+    <input type="text" id="unidade" placeholder="Ex.: Escola de Engenharia de Lorena">
+  </div>
+
+  <div class="field">
     <label for="tipo">Tipo de vínculo</label>
     <input type="text" id="tipo" placeholder="Ex.: Aluno de Graduação" value="Aluno de Graduação">
   </div>
@@ -155,6 +161,7 @@
     <div class="student-name" id="cardName"></div>
     <div class="student-number" id="cardNumber"></div>
     <div class="student-college" id="cardCollegeBottom"></div>
+    <div class="student-unit" id="cardUnit"></div>
     <div id="qrcode"></div>
     <div class="expiry" id="cardExpiry"></div>
   </div>
@@ -227,6 +234,7 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   const numero = document.getElementById('numero').value.trim();
   const sigla = (document.getElementById('sigla').value.trim() || faculdade.split(/\s+/).map(p=>p[0]).join('').slice(0,4).toUpperCase());
   const tipo = document.getElementById('tipo').value.trim() || 'Aluno de Graduação';
+  const unidade = document.getElementById('unidade').value.trim();
 
   if (!nome || !faculdade || !numero) { alert('Preencha nome, faculdade e número de estudante.'); return; }
 
@@ -234,6 +242,7 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   document.getElementById('cardNumber').textContent = numero;
   document.getElementById('cardCollegeTop').textContent = faculdade;
   document.getElementById('cardCollegeBottom').textContent = faculdade;
+  document.getElementById('cardUnit').textContent = unidade;
   document.getElementById('cardTipo').textContent = tipo;
   const logoImg = document.getElementById('cardLogoImg');
   const logoTxt = document.getElementById('cardLogo');
@@ -257,7 +266,7 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   qrDiv.innerHTML = '';
   gerarQRFake(qrDiv, nome + '|' + numero);
 
-  salvarDados({ nome, faculdade, numero, sigla, tipo, foto: fotoDataUrl });
+  salvarDados({ nome, faculdade, numero, sigla, tipo, unidade, foto: fotoDataUrl });
   mostrarCard();
 });
 
@@ -282,6 +291,7 @@ function mostrarCard() {
   document.getElementById('numero').value = d.numero || '';
   document.getElementById('sigla').value = d.sigla || '';
   document.getElementById('tipo').value = d.tipo || 'Aluno de Graduação';
+  document.getElementById('unidade').value = d.unidade || '';
   fotoDataUrl = d.foto || null;
   if (fotoDataUrl) {
     const prev = document.getElementById('previewPhoto');
