@@ -53,6 +53,8 @@
     display:flex; justify-content:space-between; align-items:center; flex:none;
   }
   .card-header .title { font-size:4.6vmin; }
+  .header-right { display:flex; align-items:center; gap:3vmin; }
+  .barcode { height:5vmin; }
   .card-header .dots { letter-spacing:1vmin; font-size:5vmin; cursor:pointer; padding:0 1.5vmin; }
   .card-header .dots:active { opacity:.6; }
   .card-body {
@@ -69,6 +71,7 @@
   .college-name { font-size:4.3vmin; font-weight:bold; margin-top:-2.5vmin; }
   .tipo { font-size:4.3vmin; }
   #cardPhoto { width:38vmin; height:47vmin; object-fit:cover; background:#eee; }
+  .dados { display:flex; flex-direction:column; gap:1.2vmin; }
   .student-name { font-size:4.9vmin; font-weight:bold; }
   .student-number { font-size:4.4vmin; }
   .student-college, .student-unit { font-size:4.7vmin; font-weight:bold; }
@@ -109,16 +112,6 @@
   </div>
 
   <div class="field">
-    <label for="faculdade">Nome da faculdade</label>
-    <input type="text" id="faculdade" value="Universidade de São Paulo">
-  </div>
-
-  <div class="field">
-    <label for="sigla">Sigla / iniciais (logo no topo)</label>
-    <input type="text" id="sigla" placeholder="Ex.: USP" maxlength="6">
-  </div>
-
-  <div class="field">
     <label for="numero">Número de estudante</label>
     <input type="text" id="numero" placeholder="Ex.: 4426990" inputmode="numeric">
   </div>
@@ -139,7 +132,7 @@
 
   <div class="field">
     <label for="tipo">Tipo de vínculo</label>
-    <input type="text" id="tipo" placeholder="Ex.: Aluno de Graduação" value="Aluno de Graduação">
+    <input type="text" id="tipo" value="Aluno de Pós-Graduação">
   </div>
 
   <button id="btnGerar">Gerar carteirinha</button>
@@ -150,16 +143,21 @@
 <div id="cardPage">
   <div class="card-header">
     <span class="title">e-Card</span>
-    <span class="dots" id="menuBtn" role="button">⋮</span>
+    <span class="header-right">
+      <img class="barcode" src="barcode_24.png" alt="">
+      <span class="dots" id="menuBtn" role="button">⋮</span>
+    </span>
   </div>
   <div class="card-body">
     <img id="cardLogoImg" alt="Logo da instituição">
     <div class="logo-box" id="cardLogo">USP</div>
     <div class="tipo" id="cardTipo">Aluno de Graduação</div>
     <img id="cardPhoto" alt="Foto do aluno">
-    <div class="student-name" id="cardName"></div>
-    <div class="student-number" id="cardNumber"></div>
-    <div class="student-unit" id="cardUnit"></div>
+    <div class="dados">
+      <div class="student-name" id="cardName"></div>
+      <div class="student-number" id="cardNumber"></div>
+      <div class="student-unit" id="cardUnit"></div>
+    </div>
     <div id="qrcode"></div>
     <div class="expiry" id="cardExpiry"></div>
   </div>
@@ -228,13 +226,13 @@ function gerarQRFake(container, texto) {
 
 document.getElementById('btnGerar').addEventListener('click', () => {
   const nome = document.getElementById('nome').value.trim();
-  const faculdade = document.getElementById('faculdade').value.trim();
+  const faculdade = 'Universidade de São Paulo';
   const numero = document.getElementById('numero').value.trim();
-  const sigla = (document.getElementById('sigla').value.trim() || faculdade.split(/\s+/).map(p=>p[0]).join('').slice(0,4).toUpperCase());
-  const tipo = document.getElementById('tipo').value.trim() || 'Aluno de Graduação';
+  const sigla = 'USP';
+  const tipo = document.getElementById('tipo').value.trim() || 'Aluno de Pós-Graduação';
   const unidade = document.getElementById('unidade').value.trim();
 
-  if (!nome || !faculdade || !numero) { alert('Preencha nome, faculdade e número de estudante.'); return; }
+  if (!nome || !numero) { alert('Preencha nome e número de estudante.'); return; }
 
   document.getElementById('cardName').textContent = nome;
   document.getElementById('cardNumber').textContent = numero;
@@ -283,10 +281,8 @@ function mostrarCard() {
   const d = carregarDados();
   if (!d || !d.nome) return;
   document.getElementById('nome').value = d.nome || '';
-  document.getElementById('faculdade').value = d.faculdade || '';
   document.getElementById('numero').value = d.numero || '';
-  document.getElementById('sigla').value = d.sigla || '';
-  document.getElementById('tipo').value = d.tipo || 'Aluno de Graduação';
+  document.getElementById('tipo').value = d.tipo || 'Aluno de Pós-Graduação';
   document.getElementById('unidade').value = d.unidade || '';
   fotoDataUrl = d.foto || null;
   if (fotoDataUrl) {
