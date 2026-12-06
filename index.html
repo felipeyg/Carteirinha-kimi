@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b7d83">
+<title>e-Card — Carteirinha de Estudante (Simulação)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+  body { background:#f2f2f2; min-height:100vh; }
+
+  /* ---------- FORMULÁRIO ---------- */
+  #formPage { max-width:480px; margin:0 auto; padding:20px 16px 40px; }
+  #formPage h1 { color:#0b7d83; font-size:22px; margin-bottom:4px; }
+  #formPage p.sub { color:#666; font-size:13px; margin-bottom:20px; }
+  .field { margin-bottom:16px; }
+  .field label { display:block; font-size:13px; font-weight:bold; color:#333; margin-bottom:6px; }
+  .field input[type=text], .field input[type=number] {
+    width:100%; padding:12px 14px; border:1.5px solid #ccc; border-radius:10px; font-size:16px; background:#fff;
+  }
+  .field input:focus { border-color:#0b7d83; outline:none; }
+  .photo-btns { display:flex; gap:10px; }
+  .photo-btns label {
+    flex:1; text-align:center; padding:12px; border:1.5px dashed #0b7d83; border-radius:10px;
+    color:#0b7d83; font-weight:bold; font-size:14px; cursor:pointer; background:#e8f4f5;
+  }
+  .photo-btns input { display:none; }
+  #previewPhoto {
+    display:none; width:120px; height:150px; object-fit:cover; border-radius:8px; margin:12px auto 0;
+    border:2px solid #0b7d83;
+  }
+  #btnGerar {
+    width:100%; padding:15px; background:#0b7d83; color:#fff; border:none; border-radius:10px;
+    font-size:17px; font-weight:bold; cursor:pointer; margin-top:8px;
+  }
+  #btnGerar:active { background:#095d62; }
+  .aviso { font-size:11px; color:#999; margin-top:14px; text-align:center; line-height:1.5; }
+
+  /* ---------- CARTEIRINHA ---------- */
+  #cardPage { display:none; max-width:480px; margin:0 auto; background:#f7941d; min-height:100vh; position:relative; }
+  .card-header {
+    background:#0b7d83; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .card-header .title { font-size:20px; }
+  .card-header .dots { letter-spacing:2px; font-size:20px; }
+  .card-body { text-align:center; padding:30px 20px 20px; color:#111; }
+  .logo-box {
+    display:inline-block; border:5px solid #000; border-radius:14px; padding:8px 26px;
+    font-size:42px; font-weight:900; letter-spacing:4px; color:#f7941d;
+    -webkit-text-stroke:3px #000; text-shadow:3px 3px 0 #000; margin-bottom:6px; line-height:1;
+  }
+  .college-name { font-size:22px; font-weight:bold; margin-bottom:24px; }
+  .tipo { font-size:20px; margin-bottom:18px; }
+  #cardPhoto {
+    width:190px; height:235px; object-fit:cover; background:#eee; display:block; margin:0 auto 22px;
+  }
+  .student-name { font-size:24px; font-weight:bold; }
+  .student-number { font-size:20px; margin:6px 0; }
+  .student-college { font-size:22px; font-weight:bold; margin-bottom:26px; }
+  #qrcode { background:#fff; display:inline-block; padding:12px; line-height:0; }
+  #qrcode img, #qrcode canvas { display:block; }
+  .expiry { margin-top:22px; font-size:15px; }
+  .watermark {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg);
+    font-size:26px; font-weight:900; color:rgba(0,0,0,.12); white-space:nowrap; pointer-events:none;
+  }
+  #menuBtn { cursor:pointer; padding:0 6px; }
+  #menuBtn:active { opacity:.6; }
+  #menuOverlay {
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:20;
+  }
+  #menuPopup {
+    display:none; position:fixed; top:52px; right:12px; background:#fff; border-radius:12px;
+    box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:21; overflow:hidden; min-width:180px;
+  }
+  #menuPopup button {
+    display:block; width:100%; padding:14px 18px; background:none; border:none; text-align:left;
+    font-size:15px; cursor:pointer; color:#333;
+  }
+  #menuPopup button:active { background:#eee; }
+  #menuPopup #btnFecharMenu { border-top:1px solid #eee; color:#888; }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- FORMULÁRIO -->
+<div id="formPage">
+  <h1>e-Card 📇</h1>
+  <p class="sub">Preencha os dados para gerar sua carteirinha de estudante (simulação).</p>
+
+  <div class="field">
+    <label for="nome">Nome do aluno</label>
+    <input type="text" id="nome" placeholder="Ex.: Felipe Yamamoto Guerreiro">
+  </div>
+
+  <div class="field">
+    <label for="faculdade">Nome da faculdade</label>
+    <input type="text" id="faculdade" value="Universidade de São Paulo">
+  </div>
+
+  <div class="field">
+    <label for="sigla">Sigla / iniciais (logo no topo)</label>
+    <input type="text" id="sigla" placeholder="Ex.: USP" maxlength="6">
+  </div>
+
+  <div class="field">
+    <label for="numero">Número de estudante</label>
+    <input type="text" id="numero" placeholder="Ex.: 4426990" inputmode="numeric">
+  </div>
+
+  <div class="field">
+    <label>Foto</label>
+    <div class="photo-btns">
+      <label>📷 Tirar foto<input type="file" id="cameraInput" accept="image/*" capture="user"></label>
+      <label>🖼️ Galeria<input type="file" id="galleryInput" accept="image/*"></label>
+    </div>
+    <img id="previewPhoto" alt="Prévia da foto">
+  </div>
+
+  <div class="field">
+    <label for="tipo">Tipo de vínculo</label>
+    <input type="text" id="tipo" placeholder="Ex.: Aluno de Graduação" value="Aluno de Graduação">
+  </div>
+
+  <button id="btnGerar">Gerar carteirinha</button>
+  <p class="aviso">⚠️ Esta carteirinha é uma SIMULAÇÃO para fins de demonstração.<br>Não possui validade oficial nem pode ser usada como documento.</p>
+</div>
+
+<!-- CARTEIRINHA -->
+<div id="cardPage">
+  <div class="card-header">
+    <span class="title">e-Card</span>
+    <span class="dots" id="menuBtn" role="button">⋮</span>
+  </div>
+  <div class="card-body">
+    <div class="logo-box" id="cardLogo">USP</div>
+    <div class="college-name" id="cardCollegeTop"></div>
+    <div class="tipo" id="cardTipo">Aluno de Graduação</div>
+    <img id="cardPhoto" alt="Foto do aluno">
+    <div class="student-name" id="cardName"></div>
+    <div class="student-number" id="cardNumber"></div>
+    <div class="student-college" id="cardCollegeBottom"></div>
+    <div id="qrcode"></div>
+    <div class="expiry" id="cardExpiry"></div>
+  </div>
+  <div class="watermark">SIMULAÇÃO · SEM VALIDADE OFICIAL</div>
+  <div id="menuOverlay"></div>
+  <div id="menuPopup">
+    <button id="btnVoltar">✏️ Editar dados</button>
+    <button id="btnFecharMenu">Fechar</button>
+  </div>
+</div>
+
+<script>
+let fotoDataUrl = null;
+
+function lerFoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    fotoDataUrl = e.target.result;
+    const prev = document.getElementById('previewPhoto');
+    prev.src = fotoDataUrl;
+    prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+document.getElementById('cameraInput').addEventListener('change', function(){ lerFoto(this); });
+document.getElementById('galleryInput').addEventListener('change', function(){ lerFoto(this); });
+
+function gerarQRFake(container, texto) {
+  // Fallback decorativo caso a biblioteca QR não carregue (offline)
+  const size = 180, cell = 12;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,size,size);
+  ctx.fillStyle = '#000';
+  let seed = 0;
+  for (const ch of texto) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  for (let y = 0; y < size; y += cell)
+    for (let x = 0; x < size; x += cell)
+      if (rand() > 0.5) ctx.fillRect(x, y, cell, cell);
+  // cantos estilo QR
+  function corner(cx, cy) {
+    ctx.fillStyle = '#000'; ctx.fillRect(cx, cy, 48, 48);
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx+8, cy+8, 32, 32);
+    ctx.fillStyle = '#000'; ctx.fillRect(cx+16, cy+16, 16, 16);
+  }
+  corner(0,0); corner(size-48,0); corner(0,size-48);
+  container.appendChild(canvas);
+}
+
+document.getElementById('btnGerar').addEventListener('click', () => {
+  const nome = document.getElementById('nome').value.trim();
+  const faculdade = document.getElementById('faculdade').value.trim();
+  const numero = document.getElementById('numero').value.trim();
+  const sigla = (document.getElementById('sigla').value.trim() || faculdade.split(/\s+/).map(p=>p[0]).join('').slice(0,4).toUpperCase());
+  const tipo = document.getElementById('tipo').value.trim() || 'Aluno de Graduação';
+
+  if (!nome || !faculdade || !numero) { alert('Preencha nome, faculdade e número de estudante.'); return; }
+
+  document.getElementById('cardName').textContent = nome;
+  document.getElementById('cardNumber').textContent = numero;
+  document.getElementById('cardCollegeTop').textContent = faculdade;
+  document.getElementById('cardCollegeBottom').textContent = faculdade;
+  document.getElementById('cardTipo').textContent = tipo;
+  document.getElementById('cardLogo').textContent = sigla.toUpperCase();
+
+  const foto = document.getElementById('cardPhoto');
+  foto.src = fotoDataUrl || 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="190" height="235"><rect width="100%" height="100%" fill="#ddd"/><text x="50%" y="52%" font-size="60" text-anchor="middle" fill="#999">👤</text></svg>`);
+
+  // Data de expiração: 1 ano a partir de hoje
+  const exp = new Date(); exp.setFullYear(exp.getFullYear() + 1);
+  document.getElementById('cardExpiry').textContent =
+    'Código QR expira em ' + exp.toLocaleDateString('pt-BR') + ' 23:59';
+
+  // QR code
+  const qrDiv = document.getElementById('qrcode');
+  qrDiv.innerHTML = '';
+  gerarQRFake(qrDiv, nome + '|' + numero);
+
+  document.getElementById('formPage').style.display = 'none';
+  document.getElementById('cardPage').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+
+function abrirMenu() {
+  document.getElementById('menuOverlay').style.display = 'block';
+  document.getElementById('menuPopup').style.display = 'block';
+}
+function fecharMenu() {
+  document.getElementById('menuOverlay').style.display = 'none';
+  document.getElementById('menuPopup').style.display = 'none';
+}
+document.getElementById('menuBtn').addEventListener('click', abrirMenu);
+document.getElementById('menuOverlay').addEventListener('click', fecharMenu);
+document.getElementById('btnFecharMenu').addEventListener('click', fecharMenu);
+document.getElementById('btnVoltar').addEventListener('click', () => {
+  fecharMenu();
+  document.getElementById('cardPage').style.display = 'none';
+  document.getElementById('formPage').style.display = 'block';
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>
