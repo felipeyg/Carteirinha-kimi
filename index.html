@@ -60,8 +60,9 @@
     display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
     min-height:0;
   }
+  #cardLogoImg { display:none; width:52vmin; max-height:15vmin; object-fit:contain; }
   .logo-box {
-    border:1vmin solid #000; border-radius:3vmin; padding:1vmin 6vmin;
+    display:inline-block; border:1vmin solid #000; border-radius:3vmin; padding:1vmin 6vmin;
     font-size:10vmin; font-weight:900; letter-spacing:1.5vmin; color:#f7941d;
     -webkit-text-stroke:0.7vmin #000; text-shadow:0.7vmin 0.7vmin 0 #000; line-height:1.15;
   }
@@ -146,6 +147,7 @@
     <span class="dots" id="menuBtn" role="button">⋮</span>
   </div>
   <div class="card-body">
+    <img id="cardLogoImg" alt="Logo da instituição">
     <div class="logo-box" id="cardLogo">USP</div>
     <div class="college-name" id="cardCollegeTop"></div>
     <div class="tipo" id="cardTipo">Aluno de Graduação</div>
@@ -233,7 +235,13 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   document.getElementById('cardCollegeTop').textContent = faculdade;
   document.getElementById('cardCollegeBottom').textContent = faculdade;
   document.getElementById('cardTipo').textContent = tipo;
-  document.getElementById('cardLogo').textContent = sigla.toUpperCase();
+  const logoImg = document.getElementById('cardLogoImg');
+  const logoTxt = document.getElementById('cardLogo');
+  logoTxt.textContent = sigla.toUpperCase();
+  // tenta carregar a imagem do logo; se falhar, mostra o texto
+  logoImg.onerror = () => { logoImg.style.display = 'none'; logoTxt.style.display = 'inline-block'; };
+  logoImg.onload  = () => { logoImg.style.display = 'block'; logoTxt.style.display = 'none'; };
+  logoImg.src = 'logo-usp.png?v=2';
 
   const foto = document.getElementById('cardPhoto');
   foto.src = fotoDataUrl || 'data:image/svg+xml;utf8,' + encodeURIComponent(
