@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0b7d83">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="e-Card">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>e-Card — Carteirinha de Estudante (Simulação)</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
@@ -37,45 +43,51 @@
   .aviso { font-size:11px; color:#999; margin-top:14px; text-align:center; line-height:1.5; }
 
   /* ---------- CARTEIRINHA ---------- */
-  #cardPage { display:none; max-width:480px; margin:0 auto; background:#f7941d; min-height:100vh; position:relative; }
+  #cardPage {
+    display:none; max-width:480px; margin:0 auto; background:#f7941d;
+    height:100dvh; overflow:hidden; position:relative;
+    flex-direction:column;
+  }
   .card-header {
-    background:#0b7d83; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;
+    background:#0b7d83; color:#fff; padding:2vmin 4vmin;
+    display:flex; justify-content:space-between; align-items:center; flex:none;
   }
-  .card-header .title { font-size:20px; }
-  .card-header .dots { letter-spacing:2px; font-size:20px; }
-  .card-body { text-align:center; padding:30px 20px 20px; color:#111; }
+  .card-header .title { font-size:5.5vmin; }
+  .card-header .dots { letter-spacing:1vmin; font-size:6vmin; cursor:pointer; padding:0 1.5vmin; }
+  .card-header .dots:active { opacity:.6; }
+  .card-body {
+    text-align:center; padding:2vmin 4vmin 0; color:#111; flex:1;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
+    min-height:0;
+  }
   .logo-box {
-    display:inline-block; border:5px solid #000; border-radius:14px; padding:8px 26px;
-    font-size:42px; font-weight:900; letter-spacing:4px; color:#f7941d;
-    -webkit-text-stroke:3px #000; text-shadow:3px 3px 0 #000; margin-bottom:6px; line-height:1;
+    border:1vmin solid #000; border-radius:3vmin; padding:1vmin 6vmin;
+    font-size:10vmin; font-weight:900; letter-spacing:1.5vmin; color:#f7941d;
+    -webkit-text-stroke:0.7vmin #000; text-shadow:0.7vmin 0.7vmin 0 #000; line-height:1.15;
   }
-  .college-name { font-size:22px; font-weight:bold; margin-bottom:24px; }
-  .tipo { font-size:20px; margin-bottom:18px; }
-  #cardPhoto {
-    width:190px; height:235px; object-fit:cover; background:#eee; display:block; margin:0 auto 22px;
-  }
-  .student-name { font-size:24px; font-weight:bold; }
-  .student-number { font-size:20px; margin:6px 0; }
-  .student-college { font-size:22px; font-weight:bold; margin-bottom:26px; }
-  #qrcode { background:#fff; display:inline-block; padding:12px; line-height:0; }
-  #qrcode img, #qrcode canvas { display:block; }
-  .expiry { margin-top:22px; font-size:15px; }
+  .college-name { font-size:4.6vmin; font-weight:bold; }
+  .tipo { font-size:4.4vmin; }
+  #cardPhoto { width:29vmin; height:36vmin; object-fit:cover; background:#eee; }
+  .student-name { font-size:5.4vmin; font-weight:bold; }
+  .student-number { font-size:4.6vmin; }
+  .student-college { font-size:4.8vmin; font-weight:bold; }
+  #qrcode { background:#fff; padding:1.5vmin; line-height:0; }
+  #qrcode img, #qrcode canvas { display:block; width:27vmin !important; height:27vmin !important; }
+  .expiry { font-size:3.4vmin; }
   .watermark {
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg);
-    font-size:26px; font-weight:900; color:rgba(0,0,0,.12); white-space:nowrap; pointer-events:none;
+    font-size:5vmin; font-weight:900; color:rgba(0,0,0,.10); white-space:nowrap; pointer-events:none;
   }
-  #menuBtn { cursor:pointer; padding:0 6px; }
+  #menuBtn { cursor:pointer; padding:0 1.5vmin; }
   #menuBtn:active { opacity:.6; }
-  #menuOverlay {
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:20;
-  }
+  #menuOverlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:20; }
   #menuPopup {
-    display:none; position:fixed; top:52px; right:12px; background:#fff; border-radius:12px;
-    box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:21; overflow:hidden; min-width:180px;
+    display:none; position:fixed; top:9vmin; right:3vmin; background:#fff; border-radius:3vmin;
+    box-shadow:0 4px 16px rgba(0,0,0,.3); z-index:21; overflow:hidden; min-width:44vmin;
   }
   #menuPopup button {
-    display:block; width:100%; padding:14px 18px; background:none; border:none; text-align:left;
-    font-size:15px; cursor:pointer; color:#333;
+    display:block; width:100%; padding:3.5vmin 5vmin; background:none; border:none; text-align:left;
+    font-size:3.8vmin; cursor:pointer; color:#333;
   }
   #menuPopup button:active { background:#eee; }
   #menuPopup #btnFecharMenu { border-top:1px solid #eee; color:#888; }
@@ -225,7 +237,7 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   gerarQRFake(qrDiv, nome + '|' + numero);
 
   document.getElementById('formPage').style.display = 'none';
-  document.getElementById('cardPage').style.display = 'block';
+  document.getElementById('cardPage').style.display = 'flex';
   window.scrollTo(0, 0);
 });
 
