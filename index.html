@@ -60,7 +60,7 @@
     display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
     min-height:0;
   }
-  #cardLogoImg { display:none; width:40vmin; object-fit:contain; }
+  #cardLogoImg { display:none; width:44vmin; object-fit:contain; }
   .logo-box {
     display:inline-block; border:1vmin solid #000; border-radius:3vmin; padding:1vmin 6vmin;
     font-size:10vmin; font-weight:900; letter-spacing:1.5vmin; color:#f7941d;
@@ -73,8 +73,8 @@
   .student-number { font-size:4.4vmin; }
   .student-college, .student-unit { font-size:4.7vmin; font-weight:bold; }
   .student-unit:empty { display:none; }
-  #qrcode { background:#fff; padding:3.2vmin; line-height:0; }
-  #qrcode img, #qrcode canvas { display:block; width:56vmin !important; height:56vmin !important; }
+  #qrcode { background:#fff; padding:4.5vmin; line-height:0; }
+  #qrcode img, #qrcode canvas { display:block; width:47vmin !important; height:47vmin !important; }
   .expiry { font-size:3.4vmin; padding-bottom:1vmin; }
   .watermark {
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg);
@@ -155,7 +155,6 @@
   <div class="card-body">
     <img id="cardLogoImg" alt="Logo da instituição">
     <div class="logo-box" id="cardLogo">USP</div>
-    <div class="college-name" id="cardCollegeTop"></div>
     <div class="tipo" id="cardTipo">Aluno de Graduação</div>
     <img id="cardPhoto" alt="Foto do aluno">
     <div class="student-name" id="cardName"></div>
@@ -239,7 +238,6 @@ document.getElementById('btnGerar').addEventListener('click', () => {
 
   document.getElementById('cardName').textContent = nome;
   document.getElementById('cardNumber').textContent = numero;
-  document.getElementById('cardCollegeTop').textContent = faculdade;
   document.getElementById('cardUnit').textContent = unidade;
   document.getElementById('cardTipo').textContent = tipo;
   const logoImg = document.getElementById('cardLogoImg');
@@ -248,7 +246,7 @@ document.getElementById('btnGerar').addEventListener('click', () => {
   // tenta carregar a imagem do logo; se falhar, mostra o texto
   logoImg.onerror = () => { logoImg.style.display = 'none'; logoTxt.style.display = 'inline-block'; };
   logoImg.onload  = () => { logoImg.style.display = 'block'; logoTxt.style.display = 'none'; };
-  logoImg.src = 'logo-usp.png?v=2';
+  logoImg.src = 'logousp.png?v=1';
 
   const foto = document.getElementById('cardPhoto');
   foto.src = fotoDataUrl || 'data:image/svg+xml;utf8,' + encodeURIComponent(
