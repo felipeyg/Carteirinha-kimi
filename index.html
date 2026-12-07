@@ -8,11 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="e-Card">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>e-Card — Carteirinha de Estudante (Simulação)</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', Arial, Helvetica, sans-serif; }
   body { background:#f2f2f2; min-height:100vh; }
 
   /* ---------- FORMULÁRIO ---------- */
@@ -54,7 +57,7 @@
   }
   .card-header .title { font-size:4.6vmin; }
   .header-right { display:flex; align-items:center; gap:3vmin; }
-  .barcode { height:5vmin; }
+  .barcode { height:5vmin; filter:invert(1); }
   .card-header .dots { letter-spacing:1vmin; font-size:5vmin; cursor:pointer; padding:0 1.5vmin; }
   .card-header .dots:active { opacity:.6; }
   .card-body {
@@ -76,8 +79,8 @@
   .student-number { font-size:4.4vmin; }
   .student-college, .student-unit { font-size:4.7vmin; font-weight:bold; }
   .student-unit:empty { display:none; }
-  #qrcode { background:#fff; padding:4.5vmin; line-height:0; }
-  #qrcode img, #qrcode canvas { display:block; width:47vmin !important; height:47vmin !important; }
+  #qrcode { background:#fff; padding:6vmin; line-height:0; }
+  #qrcode img, #qrcode canvas { display:block; width:42vmin !important; height:42vmin !important; }
   .expiry { font-size:3.4vmin; padding-bottom:1vmin; }
   .watermark {
     position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg);
