@@ -13,7 +13,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>e-Card — Carteirinha de Estudante (Simulação)</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', Arial, Helvetica, sans-serif; }
   body { background:#f2f2f2; min-height:100vh; }
@@ -111,12 +110,12 @@
 
   <div class="field">
     <label for="nome">Nome do aluno</label>
-    <input type="text" id="nome" placeholder="Ex.: Felipe Yamamoto Guerreiro">
+    <input type="text" id="nome" placeholder="Ex.: Seu Nome">
   </div>
 
   <div class="field">
     <label for="numero">Número de estudante</label>
-    <input type="text" id="numero" placeholder="Ex.: 4426990" inputmode="numeric">
+    <input type="text" id="numero" placeholder="Ex.: 12345678" inputmode="numeric">
   </div>
 
   <div class="field">
@@ -129,8 +128,8 @@
   </div>
 
   <div class="field">
-    <label for="unidade">Unidade / Escola (opcional)</label>
-    <input type="text" id="unidade" placeholder="Ex.: Escola de Engenharia de Lorena">
+    <label for="unidade">Unidade / Campus</label>
+    <input type="text" id="unidade" value="Ex.: Escola de Engenharia de Lorena">
   </div>
 
   <div class="field">
@@ -139,7 +138,6 @@
   </div>
 
   <button id="btnGerar">Gerar carteirinha</button>
-  <p class="aviso">⚠️ Esta carteirinha é uma SIMULAÇÃO para fins de demonstração.<br>Não possui validade oficial nem pode ser usada como documento.</p>
 </div>
 
 <!-- CARTEIRINHA -->
@@ -164,7 +162,6 @@
     <div id="qrcode"></div>
     <div class="expiry" id="cardExpiry"></div>
   </div>
-  <div class="watermark">SIMULAÇÃO · SEM VALIDADE OFICIAL</div>
   <div id="menuOverlay"></div>
   <div id="menuPopup">
     <button id="btnVoltar">✏️ Editar dados</button>
