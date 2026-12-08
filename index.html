@@ -26,6 +26,13 @@
   .field input[type=text], .field input[type=number] {
     width:100%; padding:12px 14px; border:1.5px solid #ccc; border-radius:10px; font-size:16px; background:#fff;
   }
+  .numero-row { display:flex; gap:8px; }
+  .numero-row input { flex:1; }
+  #btnGerarNumero {
+    flex:none; padding:12px 14px; background:#e8f4f5; color:#0b7d83; border:1.5px solid #0b7d83;
+    border-radius:10px; font-size:18px; cursor:pointer;
+  }
+  #btnGerarNumero:active { background:#cde7e9; }
   .field input:focus { border-color:#0b7d83; outline:none; }
   .photo-btns { display:flex; gap:10px; }
   .photo-btns label {
@@ -100,6 +107,7 @@
   #menuPopup #btnFecharMenu { border-top:1px solid #eee; color:#888; }
 </style>
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
 
@@ -115,7 +123,10 @@
 
   <div class="field">
     <label for="numero">Número de estudante</label>
-    <input type="text" id="numero" placeholder="Ex.: 12345678" inputmode="numeric">
+    <div class="numero-row">
+      <input type="text" id="numero" placeholder="Ex.: 19483726" inputmode="numeric">
+      <button type="button" id="btnGerarNumero" title="Gerar número aleatório">🎲</button>
+    </div>
   </div>
 
   <div class="field">
@@ -129,7 +140,7 @@
 
   <div class="field">
     <label for="unidade">Unidade / Campus</label>
-    <input type="text" id="unidade" value="Ex.: Escola de Engenharia de Lorena">
+    <input type="text" id="unidade" placeholder="Ex.: Escola de Engenharia de Lorena">
   </div>
 
   <div class="field">
@@ -152,7 +163,7 @@
   <div class="card-body">
     <img id="cardLogoImg" alt="Logo da instituição">
     <div class="logo-box" id="cardLogo">USP</div>
-    <div class="tipo" id="cardTipo">Aluno de Graduação</div>
+    <div class="tipo" id="cardTipo">Aluno de Pós-Graduação</div>
     <img id="cardPhoto" alt="Foto do aluno">
     <div class="dados">
       <div class="student-name" id="cardName"></div>
@@ -197,6 +208,11 @@ function lerFoto(input) {
   };
   reader.readAsDataURL(file);
 }
+document.getElementById('btnGerarNumero').addEventListener('click', () => {
+  let n = '19';
+  for (let i = 0; i < 6; i++) n += Math.floor(Math.random() * 10);
+  document.getElementById('numero').value = n;
+});
 document.getElementById('cameraInput').addEventListener('change', function(){ lerFoto(this); });
 document.getElementById('galleryInput').addEventListener('change', function(){ lerFoto(this); });
 
